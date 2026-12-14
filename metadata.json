@@ -1,0 +1,6 @@
+{
+  "name": "Strada — 3D Twin-Turbo Car Rental & Customizer",
+  "description": "Interactive 3D scrolling performance car rental showroom featuring a real-time twin-turbo engine cutaway, synthesized turbo & exhaust audio, and live vehicle customizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

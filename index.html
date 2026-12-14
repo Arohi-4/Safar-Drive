@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strada — Real Fleet Car Rental &amp; Interactive Interior Tour</title>
+    <meta name="description" content="Explore Ertiga, Tavera, Force Traveller, XUV700 SUV, and 4x4 Jeep with Nitro launch spinning tyres, opening doors, rotating steering wheel, seat materials, and open-bonnet turbo engine." />
+    <meta property="og:title" content="Strada — Real Fleet Car Rental &amp; Interactive Interior Tour" />
+    <meta property="og:description" content="Explore Ertiga, Tavera, Force Traveller, XUV700 SUV, and 4x4 Jeep with Nitro launch spinning tyres, opening doors, rotating steering wheel, seat materials, and open-bonnet turbo engine." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!-- Strict 3-Zone Editorial Top Bar -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-inner">
+        <a href="#fleet-home" id="brand-home-link" class="brand-wordmark">SAFAR DRIVE</a>
+
+        <nav id="home-nav" class="topbar-nav" aria-label="Primary navigation">
+          <a href="#fleet-showcase" data-nav-target="fleet-showcase">Available Fleet</a>
+          <a href="#how-it-works" data-nav-target="how-it-works">How It Works</a>
+          <a href="#saved-bookings-section" data-nav-target="saved-bookings-section">My Bookings</a>
+          <a href="#contact-footer" data-nav-target="contact-footer">Cities</a>
+        </nav>
+
+        <nav id="detail-nav" class="topbar-nav hidden" aria-label="Vehicle tour navigation">
+          <a href="#stage-0" data-stage-jump="0.02">Exterior</a>
+          <a href="#stage-1" data-stage-jump="0.25">Door Open</a>
+          <a href="#stage-2" data-stage-jump="0.48">Steering</a>
+          <a href="#stage-3" data-stage-jump="0.68">Seats &amp; Material</a>
+          <a href="#stage-4" data-stage-jump="0.93">Bonnet &amp; Engine</a>
+          <a href="#detail-booking" data-detail-target="detail-booking">Book Now</a>
+        </nav>
+
+        <div class="topbar-action">
+          <button type="button" id="btn-topbar-primary" class="btn-primary btn-sm">
+            Explore Cars
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ==================================================================
+         BG-REMOVED NITRO LAUNCH OVERLAY (Canvas draws transparent car +
+         physically SPINNING real front & rear tyres + Nitro flame jet!)
+         ================================================================== -->
+    <div id="turbo-launch-overlay" class="turbo-launch-overlay hidden" aria-hidden="true">
+      <canvas id="launch-fx-canvas" class="launch-fx-canvas"></canvas>
+
+      <div class="launch-hud">
+        <div id="launch-car-name" class="launch-car-name">Mahindra XUV700 SUV</div>
+        <div class="launch-gauges mono">
+          <span>NITRO <strong id="launch-boost" class="nitro-cyan">+0.0 PSI</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>RPM <strong id="launch-rpm">950</strong></span>
+          <span aria-hidden="true">·</span>
+          <span>WHEEL <strong id="launch-wheel-spd">0 KM/H</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         PAGE 1: HOME — ALL 5 AVAILABLE CARS WITH SCROLL REVEAL ANIMATIONS
+         ================================================================== -->
+    <div id="view-home" class="view-home">
+      <section id="fleet-home" class="home-hero">
+        <div class="container">
+          <div class="home-hero-grid">
+            <div class="hero-left">
+              <p class="eyebrow">Delhi NCR · Mumbai · Jaipur · Manali · Goa</p>
+              <h1 class="home-title">
+                Five road-proven vehicles, ready for your next highway run.
+              </h1>
+              <p class="home-lead">
+                Click any vehicle below to fire a full Nitro launch with spinning wheels, then
+                scroll through the full-screen car as the door opens, steering turns, seat
+                materials reveal, and the bonnet lifts to expose the turbo engine.
+              </p>
+              <div class="hero-cta-row">
+                <button type="button" id="btn-scroll-fleet" class="btn-primary">
+                  Browse Available Cars
+                </button>
+                <button type="button" id="btn-quick-sound" class="btn-outline">
+                  Enable Engine Sound
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="hero-preview-frame" id="hero-featured-trigger" role="button" tabindex="0">
+                <img
+                  src="/src/assets/images/fleet_xuv_real_1797243915762.jpg"
+                  alt="Mahindra XUV700 flagship SUV ready for rental"
+                  class="hero-preview-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="hero-preview-caption">
+                  <div>
+                    <div class="caption-title">Mahindra XUV700 SUV</div>
+                    <div class="caption-sub">7 Seats · 2.2L mHawk Turbo Diesel · ₹4,800/day</div>
+                  </div>
+                  <span class="caption-action">Nitro Launch →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Unboxed 5-Vehicle Fleet Quick-Index Strip -->
+          <div class="fleet-index-strip">
+            <button type="button" class="index-car-btn" data-launch-car="ertiga">
+              <span class="mono index-num">01</span>
+              <span class="index-name">Ertiga</span>
+              <span class="mono index-rate">₹2,600/d</span>
+            </button>
+            <button type="button" class="index-car-btn" data-launch-car="tavera">
+              <span class="mono index-num">02</span>
+              <span class="index-name">Tavera</span>
+              <span class="mono index-rate">₹2,900/d</span>
+            </button>
+            <button type="button" class="index-car-btn" data-launch-car="traveller">
+              <span class="mono index-num">03</span>
+              <span class="index-name">Traveller</span>
+              <span class="mono index-rate">₹6,200/d</span>
+            </button>
+            <button type="button" class="index-car-btn" data-launch-car="xuv">
+              <span class="mono index-num">04</span>
+              <span class="index-name">SUV XUV</span>
+              <span class="mono index-rate">₹4,800/d</span>
+            </button>
+            <button type="button" class="index-car-btn" data-launch-car="jeep">
+              <span class="mono index-num">05</span>
+              <span class="index-name">4x4 Jeep</span>
+              <span class="mono index-rate">₹4,400/d</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scroll-Animated Available Fleet Catalog -->
+      <section id="fleet-showcase" class="fleet-catalog">
+        <div class="container">
+          <div class="catalog-head">
+            <div>
+              <p class="eyebrow">Available Fleet · 5 Vehicles Ready Today</p>
+              <h2 class="section-h2">Select a car to launch &amp; inspect full-screen</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter vehicles by category">
+              <button type="button" class="filter-tab is-active" data-filter="all">All Fleet</button>
+              <button type="button" class="filter-tab" data-filter="mpv">Family MPV</button>
+              <button type="button" class="filter-tab" data-filter="van">Group Van</button>
+              <button type="button" class="filter-tab" data-filter="suv">SUV &amp; 4x4</button>
+            </div>
+          </div>
+
+          <div id="fleet-rows" class="fleet-rows"></div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="process-section">
+        <div class="container">
+          <p class="eyebrow">Simple Handover · Zero Hidden Mileage Traps</p>
+          <h2 class="section-h2">How every rental works</h2>
+          <div class="process-grid">
+            <div class="process-item reveal-on-scroll">
+              <div class="process-num mono">01.</div>
+              <h3>Full-Screen Mechanical Walkthrough</h3>
+              <p>
+                Click any vehicle to trigger a live Nitro launch. Scroll to open the door, turn the
+                steering wheel, inspect seat leather materials, and raise the bonnet to rev the engine.
+              </p>
+            </div>
+            <div class="process-item reveal-on-scroll">
+              <div class="process-num mono">02.</div>
+              <h3>Self-Drive or Verified Driver</h3>
+              <p>
+                Take the wheel yourself on XUV700, Ertiga, and 4x4 Jeep, or add an experienced
+                highway chauffeur for long family runs and Tempo Traveller tours.
+              </p>
+            </div>
+            <div class="process-item reveal-on-scroll">
+              <div class="process-num mono">03.</div>
+              <h3>Doorstep Delivery Ready</h3>
+              <p>
+                Every car arrives sanitized, topped up, tyre-checked, and equipped with FASTag and
+                all-India tourist permits where applicable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved Bookings Section -->
+      <section id="saved-bookings-section" class="bookings-home-section hidden">
+        <div class="container">
+          <p class="eyebrow">Saved on This Device</p>
+          <h2 class="section-h2">Your active reservations</h2>
+          <div id="home-bookings-list" class="bookings-list"></div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer id="contact-footer" class="site-footer">
+        <div class="container footer-inner">
+          <div class="brand-wordmark footer-brand">SAFAR DRIVE</div>
+          <div class="footer-meta">
+            Delhi NCR · Mumbai · Jaipur · Chandigarh · Manali · Goa
+          </div>
+          <div class="footer-copy">© 2026 Safar Drive Fleet Rentals</div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================================================================
+         PAGE 2: ONE FULL-PAGE (100vw × 100vh) SCROLL-DRIVEN CAR EXPERIENCE
+         Scroll Sequence:
+         01 Full-Page Exterior Car  ->  02 Gate Khule (3D Door Opens!)
+         -> 03 Steering Ghume (Real Steering Rotates!)
+         -> 04 Seat & Material Showcase
+         -> 05 Bonut Khule (3D Hood Lifts!) & Exposed Turbo Engine
+         -> 06 Instant INR Booking
+         ================================================================== -->
+    <div id="view-detail" class="view-detail hidden">
+      <!-- Tall Scroll Track Driving All 5 Full-Viewport Mechanical Stages -->
+      <section id="detail-scroll-track" class="detail-scroll-track">
+        <div id="detail-full-stage" class="detail-full-stage">
+          <!-- STAGE LAYER 1 & 2: FULL-PAGE BG-REMOVED CAR + 3D SWINGING DOOR -->
+          <div id="stage-layer-exterior" class="stage-layer stage-exterior-bg">
+            <div class="studio-floor-glow"></div>
+            <div class="studio-horizon-line"></div>
+
+            <!-- The Centered Full-Page Car Rig (Zooms into the open doorway as you scroll!) -->
+            <div id="stage-car-rig" class="stage-car-rig">
+              <div class="car-ground-shadow"></div>
+
+              <!-- Transparent BG-Removed Real Car Cutout -->
+              <img
+                id="stage-car-body-img"
+                src=""
+                alt=""
+                class="stage-car-body-img"
+                referrerpolicy="no-referrer"
+              />
+              <div id="stage-paint-tint" class="stage-paint-tint"></div>
+
+              <!-- Dark Lit Interior Cavity revealed directly behind the opening door! -->
+              <div id="stage-door-cavity" class="stage-door-cavity">
+                <img
+                  id="stage-door-cavity-img"
+                  src="/src/assets/images/xuv_cockpit_real_1797245035806.jpg"
+                  alt=""
+                  class="door-cavity-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="door-cavity-shade"></div>
+              </div>
+
+              <!-- Real Cut Side-Door Panel that physically swings open in 3D (rotateY)! -->
+              <div id="stage-door-leaf" class="stage-door-leaf">
+                <img
+                  id="stage-door-img"
+                  src=""
+                  alt=""
+                  class="stage-door-img"
+                  referrerpolicy="no-referrer"
+                />
+                <div id="stage-door-tint" class="stage-door-tint"></div>
+                <div class="door-specular"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STAGE LAYER 3: FULL-PAGE COCKPIT WITH REAL ROTATING STEERING WHEEL -->
+          <div id="stage-layer-steering" class="stage-layer stage-hidden">
+            <canvas id="steering-stage-canvas" class="full-stage-canvas"></canvas>
+            <div class="stage-vignette"></div>
+          </div>
+
+          <!-- STAGE LAYER 4: FULL-PAGE SEATS & TACTILE MATERIAL CLOSE-UP -->
+          <div id="stage-layer-seats" class="stage-layer stage-hidden">
+            <div id="seats-pan-rig" class="seats-pan-rig">
+              <img
+                id="stage-seats-img"
+                src="/src/assets/images/xuv_seats_real_1797245037485.jpg"
+                alt="Perforated leather seats and interior trim material close-up"
+                class="full-stage-photo"
+                referrerpolicy="no-referrer"
+              />
+              <div id="seats-material-tint" class="seats-material-tint"></div>
+            </div>
+            <div class="stage-vignette"></div>
+          </div>
+
+          <!-- STAGE LAYER 5: 3D HINGED BONNET LIFTING TO EXPOSE REAL TURBO ENGINE -->
+          <div id="stage-layer-bonnet" class="stage-layer stage-hidden">
+            <!-- Real Open-Bonnet Turbo Engine Bay underneath -->
+            <div id="bonnet-engine-rig" class="bonnet-engine-rig">
+              <img
+                id="stage-bonnet-img"
+                src="/src/assets/images/xuv_bonnet_real_1797245039194.jpg"
+                alt="Open bonnet revealing turbocharged engine bay"
+                class="full-stage-photo"
+                referrerpolicy="no-referrer"
+              />
+              <canvas id="detail-turbo-canvas" class="full-stage-canvas"></canvas>
+            </div>
+
+            <!-- 3D Painted Hinged Bonnet Cover Panel that physically hinges UP on scroll! -->
+            <div id="bonnet-hood-lid" class="bonnet-hood-lid">
+              <div class="hood-surface">
+                <div class="hood-dome-left"></div>
+                <div class="hood-dome-right"></div>
+                <div class="hood-center-spine"></div>
+                <div class="hood-front-lip">
+                  <span id="hood-badge-text" class="mono">SAFAR TURBO</span>
+                </div>
+              </div>
+              <div class="hood-under-shadow"></div>
+            </div>
+
+            <div class="stage-vignette"></div>
+          </div>
+
+          <!-- ============================================================
+               NON-OCCLUDING EDITORIAL STAGE HUD (Edges Only — Center Clear!)
+               ============================================================ -->
+          <!-- Top-Left: Car Identity & Live Mechanical Stage Caption -->
+          <div class="stage-hud-top-left">
+            <div class="stage-back-row">
+              <button type="button" id="btn-back-fleet" class="back-btn">
+                ← All Cars
+              </button>
+              <span id="detail-rate-pill" class="stage-rate mono">₹4,800/day</span>
+            </div>
+            <h1 id="detail-title" class="stage-car-title">Mahindra XUV700 SUV</h1>
+            <div class="stage-caption-block">
+              <div id="stage-kicker" class="stage-kicker mono">01 / 05 · FULL EXTERIOR</div>
+              <div id="stage-headline" class="stage-headline">Walk around the full-size chassis</div>
+              <p id="stage-subcopy" class="stage-subcopy"></p>
+            </div>
+          </div>
+
+          <!-- Right-Edge Minimal Mechanical Chapter Scrubber -->
+          <aside class="stage-chapter-rail" aria-label="Scroll tour chapters">
+            <div class="rail-track">
+              <div id="rail-fill" class="rail-fill"></div>
+            </div>
+            <div class="rail-items">
+              <button type="button" class="rail-btn is-active" data-stage-jump="0.02" data-stage-idx="0">
+                <span class="mono">01</span><span>Exterior</span>
+              </button>
+              <button type="button" class="rail-btn" data-stage-jump="0.25" data-stage-idx="1">
+                <span class="mono">02</span><span>Gate Open</span>
+              </button>
+              <button type="button" class="rail-btn" data-stage-jump="0.48" data-stage-idx="2">
+                <span class="mono">03</span><span>Steering</span>
+              </button>
+              <button type="button" class="rail-btn" data-stage-jump="0.68" data-stage-idx="3">
+                <span class="mono">04</span><span>Seats &amp; Material</span>
+              </button>
+              <button type="button" class="rail-btn" data-stage-jump="0.93" data-stage-idx="4">
+                <span class="mono">05</span><span>Bonnet &amp; Engine</span>
+              </button>
+              <button type="button" class="rail-btn rail-book" data-detail-target="detail-booking">
+                <span class="mono">06</span><span>Book Now</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Bottom-Left Contextual Dock (Swaps cleanly per active stage!) -->
+          <div class="stage-hud-bottom">
+            <!-- Dock 0 & 1: Exterior Paint Swatches & Replay Nitro Launch -->
+            <div id="dock-exterior" class="dock-panel">
+              <div class="dock-group">
+                <span class="dock-label">Paint Finish</span>
+                <div id="detail-paint-swatches" class="swatch-row"></div>
+              </div>
+              <div class="dock-divider"></div>
+              <button type="button" id="btn-replay-launch" class="btn-dark-outline btn-sm">
+                Replay Nitro Launch
+              </button>
+              <div id="door-angle-readout" class="dock-metric mono">
+                DOOR <strong id="hud-door-deg">0°</strong>
+              </div>
+            </div>
+
+            <!-- Dock 2: Live Steering Wheel Rotation Telemetry & Interactive Turn -->
+            <div id="dock-steering" class="dock-panel hidden">
+              <div class="dock-metric mono">
+                STEERING <strong id="hud-steer-deg">0° CENTER</strong>
+              </div>
+              <div class="dock-divider"></div>
+              <button type="button" id="btn-steer-left" class="btn-dark-outline btn-sm">
+                ↺ Turn Left
+              </button>
+              <button type="button" id="btn-steer-right" class="btn-dark-outline btn-sm">
+                Turn Right ↻
+              </button>
+            </div>
+
+            <!-- Dock 3: Seats & Tactile Material Selector -->
+            <div id="dock-seats" class="dock-panel hidden">
+              <div class="dock-group">
+                <span class="dock-label">Cabin Material</span>
+                <div id="material-swatch-buttons" class="interior-trim-buttons"></div>
+              </div>
+              <div class="dock-divider"></div>
+              <div id="material-spec-text" class="dock-material-spec">
+                1.4mm Perforated Tan Nappa Leather · Diamond Bolster Stitch
+              </div>
+            </div>
+
+            <!-- Dock 4: Open Bonnet & Live Turbo Engine Rev Controls -->
+            <div id="dock-bonnet" class="dock-panel hidden">
+              <div class="dock-metric mono">
+                BONNET <strong id="hud-bonnet-deg">0°</strong>
+              </div>
+              <div class="dock-metric mono">
+                RPM <strong id="dyno-rpm">850</strong>
+              </div>
+              <div class="dock-metric mono">
+                BOOST <strong id="dyno-boost" class="accent">-5.4 PSI</strong>
+              </div>
+              <div class="dock-divider"></div>
+              <button type="button" id="btn-dyno-rev" class="btn-primary btn-sm">
+                Hold to Rev Turbo
+              </button>
+              <button type="button" id="btn-dyno-bov" class="btn-dark-outline btn-sm">
+                Blow-Off Valve
+              </button>
+            </div>
+
+            <!-- Compact Scroll Prompt on bottom-right -->
+            <div id="stage-scroll-cue" class="stage-scroll-cue mono">
+              SCROLL DOWN TO OPEN DOOR ↓
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           INSTANT RENTAL BOOKING SECTION (Solid Clean Paper Surface Below Stage)
+           ================================================================== -->
+      <section id="detail-booking" class="detail-booking-section">
+        <div class="container booking-grid">
+          <div class="booking-summary">
+            <p class="eyebrow">Direct Fleet Booking</p>
+            <h2 id="booking-heading" class="section-h2">Reserve your vehicle</h2>
+            <p class="home-lead">
+              Transparent per-day pricing in INR with zero surprise charges. Free rescheduling up to
+              24 hours before pickup.
+            </p>
+
+            <div class="summary-card">
+              <div class="summary-car-row">
+                <img id="summary-thumb" src="" alt="" class="summary-thumb" referrerpolicy="no-referrer" />
+                <div>
+                  <div id="summary-car-name" class="summary-name">Mahindra XUV700 SUV</div>
+                  <div id="summary-car-sub" class="summary-sub">7 Seats · Factory Silver · Tan Nappa</div>
+                </div>
+              </div>
+
+              <dl class="summary-dl">
+                <div class="summary-row">
+                  <dt id="sum-days-label">Vehicle (3 days × ₹4,800)</dt>
+                  <dd id="sum-vehicle-cost" class="mono">₹14,400</dd>
+                </div>
+                <div id="sum-driver-row" class="summary-row">
+                  <dt>Verified Highway Chauffeur</dt>
+                  <dd id="sum-driver-cost" class="mono">₹2,400</dd>
+                </div>
+                <div class="summary-row summary-total">
+                  <dt>Estimated Total</dt>
+                  <dd id="sum-total" class="mono">₹16,800</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="booking-form-wrap">
+            <form id="detail-booking-form" class="booking-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field span-2">
+                  <label for="book-city">Pickup City</label>
+                  <select id="book-city">
+                    <option value="Delhi NCR · Connaught Place / IGI">Delhi NCR · Connaught Place / IGI</option>
+                    <option value="Mumbai · Bandra / Airport">Mumbai · Bandra / Airport</option>
+                    <option value="Jaipur · C-Scheme">Jaipur · C-Scheme</option>
+                    <option value="Chandigarh · Sector 17">Chandigarh · Sector 17</option>
+                    <option value="Manali · Mall Road Hub">Manali · Mall Road Hub</option>
+                    <option value="Goa · Panjim / Mopa Airport">Goa · Panjim / Mopa Airport</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="book-pickup">Pickup Date</label>
+                  <input id="book-pickup" type="date" class="mono" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="book-return">Return Date</label>
+                  <input id="book-return" type="date" class="mono" required />
+                </div>
+
+                <div class="form-field span-2">
+                  <span class="field-label">Driving Preference</span>
+                  <div class="drive-choice-row">
+                    <button type="button" class="drive-choice is-selected" data-drive="chauffeur">
+                      <strong>With Verified Driver</strong>
+                      <span class="mono">+₹800/day · Relaxed highway touring</span>
+                    </button>
+                    <button type="button" class="drive-choice" data-drive="self">
+                      <strong>Self-Drive</strong>
+                      <span class="mono">Included · Valid DL required</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-field span-2">
+                  <label for="book-name">Full Name</label>
+                  <input id="book-name" type="text" placeholder="Rohan Sharma" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="book-phone">Phone Number</label>
+                  <input id="book-phone" type="tel" placeholder="+91 98110 12345" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="book-email">Email Address</label>
+                  <input id="book-email" type="email" placeholder="rohan@example.com" required />
+                </div>
+              </div>
+
+              <p id="book-error" class="form-error hidden" role="alert"></p>
+
+              <div class="form-footer">
+                <button type="button" id="btn-switch-car" class="btn-outline btn-sm">
+                  Compare Other Cars
+                </button>
+                <button type="submit" id="btn-confirm-booking" class="btn-primary">
+                  Confirm Booking · ₹16,800
+                </button>
+              </div>
+            </form>
+
+            <div id="detail-receipt" class="receipt-card hidden">
+              <div class="receipt-head">
+                <span class="receipt-badge" aria-hidden="true">✓</span>
+                <div>
+                  <div class="eyebrow">Booking Confirmed</div>
+                  <h3 id="rec-code" class="receipt-code">Booking SFR-0000</h3>
+                </div>
+              </div>
+              <p id="rec-desc" class="home-lead"></p>
+              <div class="receipt-stats mono">
+                <div><span>Pickup</span><strong id="rec-pickup"></strong></div>
+                <div><span>Return</span><strong id="rec-return"></strong></div>
+                <div><span>Total</span><strong id="rec-total" class="accent"></strong></div>
+              </div>
+              <div class="hero-cta-row">
+                <button type="button" id="btn-receipt-home" class="btn-primary btn-sm">
+                  Explore Another Car
+                </button>
+                <button type="button" id="btn-receipt-again" class="btn-outline btn-sm">
+                  Modify Dates
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
